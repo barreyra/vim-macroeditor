@@ -1,7 +1,3 @@
-function! YankToRegister()
-  exe printf('norm! ^"%sy$', b:registername)
-endfunction
-
 function! OpenMacroEditorWindow(registername)
   let name = 'MacroEditor'
   if bufexists(name)
@@ -20,8 +16,8 @@ function! OpenMacroEditorWindow(registername)
   set nomodified
   augroup MacroEditor
     au!
-    au BufWriteCmd <buffer> call YankToRegister()
-    au BufWriteCmd <buffer> set nomodified
+    au BufWriteCmd <buffer> call setreg(b:registername, getline(1, '$')) | set nomodified
   augroup END
 endfunction
+
 command! -nargs=1 MacroEdit call OpenMacroEditorWindow("<args>")
