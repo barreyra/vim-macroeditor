@@ -12,10 +12,10 @@ function! macroeditor#OpenMacroEditorWindow(registername)
   execute height 'new ' name
   let b:registername = a:registername
   setlocal bufhidden=wipe noswapfile nobuflisted
-  exe printf('norm! "%sp', b:registername)
+  call setline(1, getreg(a:registername, 1, v:true))
   set nomodified
   augroup MacroEditor
     au!
-    au BufWriteCmd <buffer> call setreg(b:registername, getline(1, '$')) | set nomodified
+    au BufWriteCmd <buffer> call setreg(b:registername, getline(1, '$'), getreginfo(b:registername).regtype) | set nomodified
   augroup END
 endfunction
